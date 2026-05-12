@@ -1,0 +1,193 @@
+:root {
+  --color-bg: #f5f7fa;
+  --color-card: #ffffff;
+  --color-text: #1a1a2e;
+  --color-text-secondary: #6b7280;
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-income: #10b981;
+  --color-expense: #ef4444;
+  --color-border: #e5e7eb;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+  --radius: 16px;
+  --transition: 0.25s ease;
+}
+
+.dark {
+  --color-bg: #0f0f1a;
+  --color-card: #1a1a2e;
+  --color-text: #f1f1f1;
+  --color-text-secondary: #9ca3af;
+  --color-border: #2d2d44;
+  --color-shadow: rgba(0, 0, 0, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background var(--transition), color var(--transition);
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header__theme-btn {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.balance {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 4px 16px var(--color-shadow);
+  margin-bottom: 16px;
+}
+
+.balance__amount { font-size: 32px; margin: 8px 0 20px; }
+
+.balance__row { display: flex; gap: 12px; }
+
+.balance__income, .balance__expense {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-bg);
+}
+
+.balance__income-value { color: var(--color-income); font-weight: 700; }
+.balance__expense-value { color: var(--color-expense); font-weight: 700; }
+
+.currency {
+  background: var(--color-card);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.currency__select {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.chart-section, .form-section, .list-section {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+.chart-section__canvas-wrap { height: 200px; }
+
+.form__row { display: flex; gap: 10px; }
+.form__group { margin-bottom: 12px; flex: 1; }
+.form__label { font-size: 12px; color: var(--color-text-secondary); display: block; margin-bottom: 4px; }
+.form__input, .form__select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.form__btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.list { list-style: none; }
+.list__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.list__amount--income { color: var(--color-income); }
+.list__amount--expense { color: var(--color-expense); }
+
+.list__delete {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+
+/* Улучшение контрастности для текста в темной теме */
+.dark {
+  --color-text-secondary: #bbb; /* Сделали светлее для читаемости */
+}
+
+.screen--hidden {
+  display: none;
+}
+
+/* Стили для FAB (Floating Action Button) для перехода на 2 экран */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.fab:hover { transform: scale(1.1); }
+
+.header__back-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}

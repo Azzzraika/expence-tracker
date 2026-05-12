@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker — Контроль ваших финансов</title>
+    <meta name="description" content="Удобное приложение для мониторинга личных расходов и доходов с графиками и курсами валют.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main class="app">
+        <div id="mainScreen" class="screen">
+            <header class="header">
+                <h1 class="header__title">💰 Мои финансы</h1>
+                <button class="header__theme-btn" id="themeBtn" aria-label="Переключить тему">🌙</button>
+            </header>
+
+            <section class="balance">
+                <p class="balance__label">Общий баланс</p>
+                <h2 class="balance__amount" id="balanceAmount">0 ₸</h2>
+                <div class="balance__row">
+                    <div class="balance__income">
+                        <p class="balance__small-label">Доходы</p>
+                        <p class="balance__income-value" id="incomeValue">+0 ₸</p>
+                    </div>
+                    <div class="balance__expense">
+                        <p class="balance__small-label">Расходы</p>
+                        <p class="balance__expense-value" id="expenseValue">-0 ₸</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="currency">
+                <label class="currency__label" for="currencySelect">Валюта:</label>
+                <select class="currency__select" id="currencySelect">
+                    <option value="KZT" selected>₸ KZT</option>
+                    <option value="USD">$ USD</option>
+                    <option value="EUR">€ EUR</option>
+                    <option value="RUB">₽ RUB</option>
+                </select>
+                <span class="currency__rate" id="currencyRate"></span>
+            </section>
+
+            <section class="chart-section">
+                <h3 class="chart-section__title">Расходы по категориям</h3>
+                <div class="chart-section__canvas-wrap">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </section>
+
+            <section class="list-section">
+                <h3 class="list-section__title">История транзакций</h3>
+                <ul class="list" id="transactionList"></ul>
+                <p class="list__empty" id="emptyMessage">Пока нет транзакций</p>
+            </section>
+
+            <button class="fab" id="toAddScreenBtn" aria-label="Добавить новую транзакцию">+</button>
+        </div>
+
+        <div id="addScreen" class="screen screen--hidden">
+            <header class="header">
+                <button class="header__back-btn" id="toMainScreenBtn">← Назад</button>
+                <h2 class="header__title">Новый расход</h2>
+            </header>
+
+            <section class="form-section">
+                <form class="form" id="transactionForm">
+                    <div class="form__group">
+                        <label class="form__label" for="title">Название транзакции</label>
+                        <input class="form__input" type="text" id="title" placeholder="Например: Продукты" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="amount">Сумма</label>
+                        <input class="form__input" type="number" id="amount" placeholder="1000" min="1" required>
+                    </div>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label" for="type">Тип</label>
+                            <select class="form__select" id="type">
+                                <option value="expense">Расход</option>
+                                <option value="income">Доход</option>
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="category">Категория</label>
+                            <select class="form__select" id="category">
+                                <option value="Еда">🍔 Еда</option>
+                                <option value="Транспорт">🚕 Транспорт</option>
+                                <option value="Развлечения">🎬 Развлечения</option>
+                                <option value="Здоровье">💊 Здоровье</option>
+                                <option value="Одежда">👕 Одежда</option>
+                                <option value="Жилье">🏠 Жилье</option>
+                                <option value="Прочее">📦 Прочее</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="form__btn" type="submit">Сохранить</button>
+                </form>
+            </section>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
